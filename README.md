@@ -72,6 +72,10 @@ yt-dlp
 
 yt-dlp "URL"
 
+## За съвместимост с iPhone и QuickTime - H.264 видео и AAC аудио в MP4 контейнер
+
+yt-dlp -f "bv*[vcodec^=avc1]+ba[acodec^=mp4a]/bv*[vcodec^=avc1]+ba/b[ext=mp4]" --merge-output-format mp4 -o "%(title)s [%(id)s].%(ext)s" <URL>
+
 ## Изпозлване на видеокарта Nvidia
 
 yt-dlp -f bestvideo[ext=mp4]+bestaudio[ext=m4a] <URL>
