@@ -3,11 +3,11 @@ FFmpeg | yt-dlp | Exiftool
 
 [Изтегли](https://www.ffmpeg.org/download.html#build-windows)
 
-## Конвериране на видео от mkv към mp4
+## Конвертиране на видео от mkv към mp4
 
 ffmpeg -i 1.mkv -c:v libx264 -c:a aac 1.mp4
 
-## Конвериране на видео от mp4 към mkv
+## Конвертиране на видео от mp4 към mkv
 
 ffmpeg -i bg.mp4 -c copy -map_metadata 0 bg.mkv
 
@@ -31,15 +31,15 @@ ffmpeg -i video.mp4 -vn -acodec copy audio.aac
 
 ffmpeg -i video.mp4 -q:a 0 -map a audio.mp3
 
-## Конвериране към AAC/M4A формат за iOS
+## Конвертиране към AAC/M4A формат за iOS
 
-ffmpeg -i "ВИДЕО.mp4" -vn -c:a alac -map_chapters 0 -map_metadata 0 "ВИДЕО.m4a"
+ffmpeg -i "ВИДЕО.mp4" -vn -c:a aac -b:a 192k -map_chapters 0 -map_metadata 0 "ВИДЕО.m4a"
 
 ## Извличане на част от аудиото (по време)
 
 ffmpeg -i video.mp4 -ss 00:01:00 -t 00:00:30 -q:a 0 -map a clip.mp3
 
-## Изпозлване на видеокарта Nvidia
+## Използване на видеокарта Nvidia
 
 ffmpeg -i input.mp4 -c:v h264_nvenc -preset p5 -b:v 5M -c:a copy output_h264_nvenc.mp4
 
@@ -49,17 +49,17 @@ ffmpeg -hwaccel cuvid -c:v h264_cuvid -i input.mp4 -c:v h264_nvenc -preset p5 -b
 
 ## Извличане на всички кадри
 
-ffmpeg.exe -i .\bg.mkv bg%3d.jpg
+ffmpeg.exe -i .\bg.mkv bg%03d.jpg
 
 ## Оптимизиране за уеб
 
-ffmpeg -i input.mkv -c:v libvpx-vp9 -crf 40 -vf -an webm.webm
-ffmpeg -i input.mkv -c:v libx264 -crf 24 -vf -movflags faststart -an h264.mp4
-ffmpeg -i input.mkv -c:v libx265 -crf 28 -vf -tag:v hvc1 -movflags faststart -an h265.mp4
+ffmpeg -i input.mkv -c:v libvpx-vp9 -crf 40 -b:v 0 -an webm.webm
+ffmpeg -i input.mkv -c:v libx264 -crf 24 -movflags faststart -an h264.mp4
+ffmpeg -i input.mkv -c:v libx265 -crf 28 -tag:v hvc1 -movflags faststart -an h265.mp4
 
 ## Комбиниране на аудио и картина във видео
 
-ffmpeg -i audio.wav -i image.png -c:v libx265 -crf 28 -b:a 192k output.mp4
+ffmpeg -loop 1 -i image.png -i audio.wav -c:v libx265 -crf 28 -tag:v hvc1 -pix_fmt yuv420p -c:a aac -b:a 192k -shortest output.mp4
 
 ***
 
@@ -76,7 +76,7 @@ yt-dlp "URL"
 
 yt-dlp -f "bv*[vcodec^=avc1]+ba[acodec^=mp4a]/bv*[vcodec^=avc1]+ba/b[ext=mp4]" --merge-output-format mp4 -o "%(title)s [%(id)s].%(ext)s" <URL>
 
-## Изпозлване на видеокарта Nvidia
+## Използване на видеокарта Nvidia
 
 yt-dlp -f bestvideo[ext=mp4]+bestaudio[ext=m4a] <URL>
 
@@ -98,7 +98,7 @@ yt-dlp -f "bestvideo+bestaudio/best" --embed-thumbnail --embed-metadata --add-me
 
 yt-dlp -f "bv*+ba/best" <video_url>
 
-## Изтегляне на видео със спецефично име
+## Изтегляне на видео със специфично име
 
 yt-dlp -o "NAME.%(ext)s" "URL"
 
@@ -128,4 +128,4 @@ yt-dlp -f "(bestvideo+bestaudio/best)[protocol!*=dash]" --external-downloader ff
 
 # Exiftool
 
-exiftool -all= file.extention
+exiftool -all= file.extension
