@@ -1,6 +1,18 @@
 # FFmpeg
 FFmpeg | yt-dlp | Exiftool
 
+![GitHub repo size](https://img.shields.io/github/repo-size/svetlyobg/FFmpeg)
+![GitHub last commit](https://img.shields.io/github/last-commit/svetlyobg/FFmpeg)
+![GitHub commit activity](https://img.shields.io/github/commit-activity/y/svetlyobg/FFmpeg)
+![GitHub stars](https://img.shields.io/github/stars/svetlyobg/FFmpeg)
+![GitHub pull requests](https://img.shields.io/github/issues-pr/svetlyobg/FFmpeg)
+![GitHub issues](https://img.shields.io/github/issues/svetlyobg/FFmpeg)
+![Twitter Follow](https://img.shields.io/twitter/follow/svkosev?style=social)
+
+[![FFmpeg](https://img.shields.io/badge/FFmpeg-007808?logo=ffmpeg&logoColor=white)](https://www.ffmpeg.org/download.html#build-windows)
+[![yt-dlp](https://img.shields.io/github/v/release/yt-dlp/yt-dlp?label=yt-dlp&color=red)](https://github.com/yt-dlp/yt-dlp/releases)
+[![ExifTool](https://img.shields.io/badge/ExifTool-blue)](https://exiftool.org/)
+
 [Изтегли](https://www.ffmpeg.org/download.html#build-windows)
 
 ## Конвертиране на видео от mkv към mp4
