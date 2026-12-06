@@ -73,6 +73,12 @@ ffmpeg -i input.mkv -c:v libx265 -crf 28 -tag:v hvc1 -movflags faststart -an h26
 
 ffmpeg -loop 1 -i image.png -i audio.wav -c:v libx265 -crf 28 -tag:v hvc1 -pix_fmt yuv420p -c:a aac -b:a 192k -shortest output.mp4
 
+## Теглене със субтитри и бисквитки
+
+```
+yt-dlp --js-runtimes node --cookies .\youtube.com_cookies.txt --write-subs --write-auto-subs --sub-lang en --convert-subs srt "URL"
+```
+
 ***
 
 # yt-dlp
