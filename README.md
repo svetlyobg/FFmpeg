@@ -17,11 +17,11 @@ FFmpeg | yt-dlp | Exiftool
 
 ## Конвертиране на видео от mkv към mp4
 
-ffmpeg -i 1.mkv -c:v libx264 -c:a aac 1.mp4
+```ffmpeg -i 1.mkv -c:v libx263 -c:a aac 1.mp4```
 
 ## Конвертиране на видео от mp4 към mkv
 
-ffmpeg -i bg.mp4 -c copy -map_metadata 0 bg.mkv
+`ffmpeg -i bg.mp4 -c copy -map_metadata 0 bg.mkv`
 
 ## Експортиране на част от видеофайл между 54-та и 59-та минута
 
@@ -75,7 +75,7 @@ ffmpeg -loop 1 -i image.png -i audio.wav -c:v libx265 -crf 28 -tag:v hvc1 -pix_f
 
 ## Теглене със субтитри и бисквитки
 
-```
+`ffmpeg -i 1.mkv -c:v libx264 -c:a aac 1.mp4`
 yt-dlp --js-runtimes node --cookies .\youtube.com_cookies.txt --write-subs --write-auto-subs --sub-lang en --convert-subs srt "URL"
 ```
 
